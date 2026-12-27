@@ -11,7 +11,7 @@ type Step = { key: string; ask: string; optional?: boolean; type?: string; check
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const STEPS: Step[] = [
   { key: "Name", ask: "What is your full name?", check: (v) => (v.length < 2 ? "Please enter your name." : null) },
-  { key: "Email", ask: "Your email address?", type: "email", check: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : "That email doesn't look right.") },
+  { key: "Email", ask: "Your email address?", type: "email", check: (v) => (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v) ? null : "That email doesn't look right.") },
   { key: "Phone", ask: "Your WhatsApp or mobile number?", type: "tel", check: (v) => (/^\+?[\d\s-]{10,16}$/.test(v) ? null : "Please enter at least 10 digits.") },
   { key: "Service", ask: "Which service do you need?" },
   { key: "Project", ask: "Tell me about your project.", check: (v) => (v.length < 10 ? "A little more detail, please." : null) },

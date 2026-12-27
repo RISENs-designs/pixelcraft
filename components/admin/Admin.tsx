@@ -6,6 +6,7 @@ import { input } from "./ui";
 import Projects from "./Projects";
 import Services from "./Services";
 import Bookings from "./Bookings";
+import TwoStep from "./TwoStep";
 
 const TABS = ["Overview", "Projects", "Services", "Bookings"] as const;
 type Tab = (typeof TABS)[number];
@@ -16,6 +17,7 @@ export default function Admin() {
   const [recovery, setRecovery] = useState(false);
   const [tab, setTab] = useState<Tab>("Overview");
   const [message, setMessage] = useState("");
+  const [verified, setVerified] = useState<boolean | null>(null);
 
   useEffect(() => {
     if (!db) return;
@@ -27,13 +29,32 @@ export default function Admin() {
   }, []);
   const uid = session?.user.id;
   useEffect(() => {
+    setVerified(null);
+    if (uid) db!.auth.mfa.getAuthenticatorAssuranceLevel().then(({ data }) => setVerified(data?.currentLevel === "aal2"));
+  }, [uid]);
+  useEffect(() => {
     setAdmin(null);
-    if (uid) db!.rpc("is_admin").then(({ data, error }) => { setAdmin(!error && data === true); if (error) setMessage(error.message); });
+    if (uid && verified) db!.rpc("is_admin").then(({ data, error }) => { setAdmin(!error && data === true); if (error) setMessage(error.message); });
+  }, [uid, verified]);
+  // Log out after 15 idle minutes.
+  useEffect(() => {
+    if (!uid) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const reset = () => { clearTimeout(timer); timer = setTimeout(() => db!.auth.signOut(), 15 * 60_000); };
+    const events = ["pointerdown", "keydown", "scroll"];
+    events.forEach((e) => addEventListener(e, reset));
+    reset();
+    return () => { clearTimeout(timer); events.forEach((e) => removeEventListener(e, reset)); };
   }, [uid]);
 
   const shell = (children: React.ReactNode) => <main className="mx-auto min-h-svh max-w-md space-y-4 px-5 py-24"><h1 className="text-3xl font-bold">Owner login</h1>{children}{message && <p role="status" className="text-signal">{message}</p>}</main>;
   if (!db) return shell(<p>The database is not configured. Add the Supabase settings and rebuild.</p>);
   if (session === undefined) return shell(<p>Loading…</p>);
+
+  if (session && verified === null) return shell(<p>Checking access…</p>);
+  // Password reset also needs the second step, so a hijacked inbox is not enough.
+  const needsCode = session && !verified;
+  if (needsCode) return shell(<TwoStep onDone={() => setVerified(true)} />);
 
   if (recovery && session)
     return shell(

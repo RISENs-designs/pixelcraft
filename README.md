@@ -20,6 +20,10 @@ Also turn off new user sign-ups in Authentication settings.
 
 Not in the dashboard yet: testimonials, website settings, analytics, chatbot logs, two-factor login.
 
+## Security
+Run `supabase/003_security.sql` after the other two files. The dashboard then needs a password and an authenticator code.
+Lost your phone? In the Supabase SQL Editor: `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'OWNER_EMAIL');`
+
 ## Edit text
 Services, contact details and links: `lib/site.ts`. Page sections and FAQ: `app/page.tsx`.
 

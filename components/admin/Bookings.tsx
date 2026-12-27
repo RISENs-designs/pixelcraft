@@ -43,7 +43,7 @@ export default function Bookings() {
           <p className="mt-2 break-words text-sm text-ash">{b.phone} · {b.email}{b.budget && ` · Budget: ${b.budget}`}{b.requirements && ` · ${b.requirements}`}<br />Received {new Date(b.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</p>
           <div className="my-3 flex flex-wrap gap-2">
             <a className={small} href={wa(b)} target="_blank" rel="noopener noreferrer">WhatsApp client</a>
-            <a className={small} href={`mailto:${b.email}?subject=${encodeURIComponent(`Your Pixel Craft request ${b.reference}`)}`}>Email client</a>
+            <a className={small} href={`mailto:${encodeURIComponent(b.email).replace("%40", "@")}?subject=${encodeURIComponent(`Your Pixel Craft request ${b.reference}`)}`}>Email client</a>
           </div>
           <form className="grid gap-3 sm:grid-cols-3" onSubmit={(e) => save(e, b.id)}>
             <select name="status" aria-label="Status" className={input} defaultValue={b.status}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
