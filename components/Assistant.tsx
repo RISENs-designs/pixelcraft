@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { db } from "@/lib/browser-db";
+import Turnstile, { SITE_KEY } from "@/components/Turnstile";
 import { SERVICES, SITE } from "@/lib/site";
 
 // Answers come only from this file and lib/site.ts, so it cannot invent prices or availability.
@@ -53,6 +54,8 @@ export default function Assistant() {
   const [ref, setRef] = useState("");
   const [sending, setSending] = useState(false);
   const path = usePathname();
+  const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0); // a token works once, so a retry needs a fresh widget
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [log, open]);
 
   const say = (...m: Msg[]) => setLog((l) => [...l, ...m]);
@@ -75,12 +78,25 @@ export default function Assistant() {
 
   async function submit() {
     setSending(true);
-    const { data: reference, error } = await db!.rpc("submit_booking", {
+    const fields = {
       p_name: data.Name, p_email: data.Email, p_phone: data.Phone, p_service: data.Service, p_description: data.Project,
       p_budget: data.Budget ?? "", p_date: data["Preferred date"], p_time: data["Preferred time"], p_requirements: data["Additional notes"] ?? "",
-    });
+    };
+    let reference = "";
+    let problem = "";
+    if (SITE_KEY) {
+      const res = await db!.functions.invoke("submit-booking", { body: { ...fields, token } });
+      if (res.error) problem = (await res.error.context?.json?.().catch(() => null))?.error ?? "Please try again.";
+      else reference = res.data.reference;
+    } else {
+      const res = await db!.rpc("submit_booking", fields);
+      if (res.error) problem = res.error.message;
+      else reference = res.data;
+    }
     setSending(false);
-    if (error) return say({ from: "bot", text: `Your request was not saved: ${error.message} You can still send it on WhatsApp.` });
+    setToken("");
+    setAttempt((a) => a + 1);
+    if (problem) return say({ from: "bot", text: `Your request was not saved: ${problem} You can still send it on WhatsApp.` });
     setRef(reference);
     say({ from: "bot", text: `Received. Your reference is ${reference}. The team will contact you to confirm the appointment.` });
   }
@@ -105,7 +121,8 @@ export default function Assistant() {
               <div className="space-y-3 rounded-2xl border border-signal/50 p-4">
                 <p className="whitespace-pre-line break-words">{summary}</p>
                 <p className="text-ash">{ref ? `Saved as ${ref}. You can also send us a copy.` : "Check the details, then send. Your booking is confirmed only when the team replies."}</p>
-                {db && !ref && <button onClick={submit} disabled={sending} className="btn btn-red w-full">{sending ? "Sending…" : "Confirm and submit"}</button>}
+                {db && !ref && SITE_KEY && <Turnstile key={attempt} onToken={setToken} />}
+                {db && !ref && <button onClick={submit} disabled={sending || (!!SITE_KEY && !token)} className="btn btn-red w-full">{sending ? "Sending…" : "Confirm and submit"}</button>}
                 <a href={`https://wa.me/918848913042?text=${encodeURIComponent(request)}`} target="_blank" rel="noopener noreferrer" className="btn btn-line w-full">Send on WhatsApp</a>
                 <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("New project request")}&body=${encodeURIComponent(request)}`} className="btn btn-line w-full">Send by Email</a>
               </div>

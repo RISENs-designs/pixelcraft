@@ -24,6 +24,12 @@ Not in the dashboard yet: testimonials, website settings, analytics, chatbot log
 Run `supabase/003_security.sql` after the other two files. The dashboard then needs a password and an authenticator code.
 Lost your phone? In the Supabase SQL Editor: `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'OWNER_EMAIL');`
 
+## Bot check (Cloudflare Turnstile)
+1. Cloudflare > Turnstile > add widget for your domain.
+2. Supabase > Edge Functions > Secrets: `TURNSTILE_SECRET_KEY`. Deploy `submit-booking` with JWT verification off.
+3. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in Netlify and redeploy.
+4. After a test booking works, run `supabase/004_turnstile.sql`.
+
 ## Edit text
 Services, contact details and links: `lib/site.ts`. Page sections and FAQ: `app/page.tsx`.
 
