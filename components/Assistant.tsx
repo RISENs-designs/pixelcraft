@@ -120,7 +120,7 @@ export default function Assistant() {
             {step === STEPS.length && (
               <div className="space-y-3 rounded-2xl border border-signal/50 p-4">
                 <p className="whitespace-pre-line break-words">{summary}</p>
-                <p className="text-ash">{ref ? `Saved as ${ref}. You can also send us a copy.` : "Check the details, then send. Your booking is confirmed only when the team replies."}</p>
+                <p className="text-ash">{ref ? `Saved as ${ref}. You can also send us a copy.` : "Check the details, then send. By sending, you agree to updates by email or WhatsApp. Your booking is confirmed only when the team replies."}</p>
                 {db && !ref && SITE_KEY && <Turnstile key={attempt} onToken={setToken} />}
                 {db && !ref && <button onClick={submit} disabled={sending || (!!SITE_KEY && !token)} className="btn btn-red w-full">{sending ? "Sending…" : "Confirm and submit"}</button>}
                 <a href={`https://wa.me/918848913042?text=${encodeURIComponent(request)}`} target="_blank" rel="noopener noreferrer" className="btn btn-line w-full">Send on WhatsApp</a>

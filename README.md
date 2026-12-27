@@ -30,6 +30,13 @@ Lost your phone? In the Supabase SQL Editor: `delete from auth.mfa_factors where
 3. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in Netlify and redeploy.
 4. After a test booking works, run `supabase/004_turnstile.sql`.
 
+## Client emails
+Run `supabase/005_notifications.sql`, deploy `notify-client` (JWT verification off; it checks the owner itself), and add the secret `GMAIL_APP_PASSWORD` (a Google app password for the business Gmail).
+
+WhatsApp: add `WHATSAPP_TOKEN` and `WHATSAPP_PHONE_ID` secrets and get a Utility template named `booking_update` (language English) approved with this body:
+
+    Hello {{1}}, your Pixel Craft request {{2}} is now {{3}}. {{4}} Reply to this message if you have questions.
+
 ## Edit text
 Services, contact details and links: `lib/site.ts`. Page sections and FAQ: `app/page.tsx`.
 
