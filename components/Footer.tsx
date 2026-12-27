@@ -14,7 +14,7 @@ export default function Footer() {
         <p className="wrap mt-12 text-sm text-ash">© 2026 Pixel Craft. All Rights Reserved.</p>
       </footer>
 
-      <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with Pixel Craft on WhatsApp" className="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#1faf54] shadow-xl">
+      <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with Pixel Craft on WhatsApp" className="fixed bottom-20 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#1faf54] shadow-xl">
         <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
           <path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z" />
           <path d="M9 8.5c-.3 3 3 6.500 6.300 6.500l.9-1.600-2.200-1-1 1c-1.300-.5-2.300-1.600-2.800-2.800l1-1-1-2.200z" />

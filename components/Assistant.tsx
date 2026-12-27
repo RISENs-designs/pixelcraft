@@ -110,7 +110,7 @@ export default function Assistant() {
   return (
     <>
       {open && (
-        <section aria-label="Pixel Assistant chat" onKeyDown={(e) => e.key === "Escape" && setOpen(false)} className="fixed bottom-40 right-3 z-[55] flex h-[min(32rem,calc(100svh-11rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col rounded-3xl border border-white/15 bg-graphite shadow-2xl">
+        <section aria-label="Pixel Assistant chat" onKeyDown={(e) => e.key === "Escape" && setOpen(false)} className="fixed bottom-56 right-3 z-[55] flex h-[min(32rem,calc(100svh-15rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col rounded-3xl border border-white/15 bg-graphite shadow-2xl">
           <header className="flex items-center justify-between border-b border-white/10 px-5 py-3">
             <h2 className="font-bold">PIXEL ASSISTANT</h2>
             <button onClick={() => setOpen(false)} className="min-h-11 text-sm text-ash">Close</button>
@@ -143,7 +143,7 @@ export default function Assistant() {
           )}
         </section>
       )}
-      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Chat with Pixel Assistant" className="fixed bottom-24 right-5 z-[55] grid size-14 place-items-center rounded-full bg-[#d90f24] shadow-xl">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Chat with Pixel Assistant" className="fixed bottom-[9.5rem] right-5 z-[55] grid size-14 place-items-center rounded-full bg-[#d90f24] shadow-xl">
         <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d="M4 5h16v11H10l-5 4v-4H4z" /><path d="M8 10.500h.01M12 10.500h.01M16 10.500h.01" strokeLinecap="round" strokeWidth="2.5" /></svg>
       </button>
     </>
