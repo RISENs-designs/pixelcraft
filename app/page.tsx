@@ -64,16 +64,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="services" className="flex min-h-svh flex-col justify-center bg-graphite py-24">
+        <section id="services" className="bg-graphite py-24">
           <div className="wrap w-full">
             <Eyebrow>Services</Eyebrow>
             <h2 className={H2}>Six crafts. One studio.</h2>
           </div>
           <div className="wrap mt-10 w-full">
             <div className="snap-x overflow-x-auto pb-4">
-              <div data-track className="flex w-max gap-5">
+              <div data-flip className="flex w-max gap-5 lg:grid lg:w-full lg:grid-cols-3">
                 {SERVICES.map((s, i) => (
-                  <article key={s.name} className="flex w-[min(78vw,24rem)] snap-start flex-col rounded-3xl border border-white/10 bg-gradient-to-b from-steel to-void p-7">
+                  <article key={s.name} className="flex w-[min(78vw,24rem)] lg:w-auto snap-start flex-col rounded-3xl border border-white/10 bg-gradient-to-b from-steel to-void p-7">
                     <span className="font-display text-sm text-signal">0{i + 1}</span>
                     <h3 className="mt-4 text-2xl font-bold">{s.name}</h3>
                     <p className="mt-2 text-ash">{s.line}</p>

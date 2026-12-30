@@ -18,7 +18,7 @@ function Logo({ still }: { still: boolean }) {
     const g = group.current;
     if (!g) return;
     born.current = still ? 1 : Math.min(1, born.current + dt / 1.8);
-    const scroll = still ? 0 : Math.min(window.scrollY / (window.innerHeight * 0.8), 1);
+    const scroll = still ? 0 : Math.min(window.scrollY / window.innerHeight, 1);
     const t = still ? 0 : state.clock.elapsedTime;
     g.rotation.y = Math.sin(t * 0.4) * 0.35 + (still ? -0.3 : state.pointer.x * 0.4) + scroll * Math.PI;
     g.rotation.x = still ? 0 : -state.pointer.y * 0.25 + scroll * 0.4;
@@ -99,7 +99,7 @@ export default function Scene({ still, active, onLost }: { still: boolean; activ
   return (
     <Canvas
       aria-hidden
-      dpr={[1, 1.6]}
+      dpr={[1, 1.25]}
       camera={{ position: [0, 0, 8], fov: 45 }}
       frameloop={still ? "demand" : active ? "always" : "never"}
       eventSource={document.body}

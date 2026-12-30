@@ -28,7 +28,7 @@ section[id] { scroll-margin-top: 5rem; }
 .char { display: inline-block; }
 .split-mask { padding-bottom: .14em; margin-bottom: -.14em; }
 .outline-text { color: transparent; -webkit-text-stroke: 1px rgb(242 241 238 / .35); }
-.pixels { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(8, 1fr); pointer-events: none; }
+.pixels { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(6, 1fr); pointer-events: none; }
 .pixels i { background: var(--color-void); outline: 1px solid var(--color-void); }
 .pixels i:nth-child(7n) { background: var(--color-signal); outline-color: var(--color-signal); }
 

@@ -26,7 +26,7 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-3 z-50">
       <div className="wrap">
-        <nav aria-label="Main" className="glass rounded-3xl px-5 py-3">
+        <nav aria-label="Main" className="rounded-3xl border border-white/10 bg-graphite/95 px-5 py-3">
           <div className="flex items-center justify-between">
             <Mark />
             <div className="hidden items-center gap-8 lg:flex">
