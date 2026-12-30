@@ -26,6 +26,11 @@ section[id] { scroll-margin-top: 5rem; }
 .btn-line:hover { border-color: var(--color-signal); }
 .glow { background: radial-gradient(circle, rgb(255 36 56 / .16), transparent 65%); }
 .char { display: inline-block; }
+.split-mask { padding-bottom: .14em; margin-bottom: -.14em; }
+.outline-text { color: transparent; -webkit-text-stroke: 1px rgb(242 241 238 / .35); }
+.pixels { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(8, 1fr); pointer-events: none; }
+.pixels i { background: var(--color-void); outline: 1px solid var(--color-void); }
+.pixels i:nth-child(7n) { background: var(--color-signal); outline-color: var(--color-signal); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

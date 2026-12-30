@@ -28,8 +28,19 @@ export default function Home() {
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-24 focus:z-[60] focus:bg-signal focus:p-3">Skip to content</a>
       <Nav />
       <Motion />
+      <div data-progress aria-hidden className="fixed inset-x-0 top-0 z-[70] h-1 origin-left scale-x-0 bg-signal" />
       <main>
         <Hero />
+
+        <div aria-hidden className="relative overflow-hidden py-10">
+          {[1, -1].map((dir) => (
+            <div key={dir} data-band={dir} className="flex w-max whitespace-nowrap font-display text-[clamp(2.8rem,8vw,7rem)] font-bold uppercase leading-[1.1]">
+              {[0, 1].flatMap((n) => SERVICES.map((s) => (
+                <span key={n + s.name} className={`inline-block pr-10 ${dir > 0 ? "text-bone" : "outline-text"}`}>{s.name} <b className="text-signal">■</b></span>
+              )))}
+            </div>
+          ))}
+        </div>
 
         <section id="about" className="relative overflow-hidden py-28">
           <div data-parallax className="glow absolute -left-1/3 -top-20 h-[40rem] w-[60rem]" />
@@ -38,9 +49,9 @@ export default function Home() {
               <Eyebrow>About us</Eyebrow>
               <h2 className={H2}>Where imagination meets engineering.</h2>
             </div>
-            <div data-reveal className="space-y-5 text-lg text-ash">
-              <p>Pixel Craft brings design, digital media and technology under one roof, so a poster, a film and a website for the same idea can speak one language.</p>
-              <p>Our commitment is simple: listen carefully, be clear about scope and price, and care about the details down to the last pixel.</p>
+            <div className="space-y-5 text-lg text-ash">
+              <p data-light className="text-bone">Pixel Craft brings design, digital media and technology under one roof, so a poster, a film and a website for the same idea can speak one language.</p>
+              <p data-light className="text-bone">Our commitment is simple: listen carefully, be clear about scope and price, and care about the details down to the last pixel.</p>
               <dl className="grid grid-cols-2 gap-4 pt-4">
                 {[[SERVICES.length, "creative and tech disciplines"], [SERVICES.reduce((n, s) => n + s.items.length, 0), "kinds of work we offer"]].map(([n, label]) => (
                   <div key={label} className="glass flex flex-col-reverse rounded-2xl p-5">
@@ -84,7 +95,7 @@ export default function Home() {
               <h2 className={H2}>Real projects only.</h2>
               <p className="mt-5 max-w-xl text-lg text-ash">Browse our work by service. You can also ask us for samples relevant to your project.</p>
             </div>
-            <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-flip className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {SERVICES.map((s) => (
                 <li key={s.name}>
                   <a href={`/services/${slugify(s.name)}`} className="group block rounded-2xl border border-white/10 bg-graphite p-6 transition-colors hover:border-signal">
@@ -101,9 +112,10 @@ export default function Home() {
         <section className="bg-graphite py-28">
           <div className="wrap">
             <div data-reveal><Eyebrow>How it works</Eyebrow><h2 className={H2}>A clear path from idea to delivery.</h2></div>
-            <ol data-stagger className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ol data-steps className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {PROCESS.map(([t, d], i) => (
-                <li key={t} className="border-t border-signal/60 pt-5">
+                <li key={t} className="relative pt-5">
+                  <span data-line aria-hidden className="absolute inset-x-0 top-0 h-0.5 origin-left bg-signal" />
                   <span className="text-sm text-ash">Step {i + 1}</span>
                   <h3 className="mt-2 text-2xl font-bold">{t}</h3>
                   <p className="mt-2 text-ash">{d}</p>
@@ -129,7 +141,7 @@ export default function Home() {
 
         <section id="contact" className="py-20">
           <div className="wrap">
-            <div data-mask className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#3a060d] via-graphite to-void p-8 md:p-16">
+            <div data-pixels className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#3a060d] via-graphite to-void p-8 md:p-16">
               <Eyebrow>Contact</Eyebrow>
               <h2 className={H2}>Creative Minds.<br />Digital Excellence.</h2>
               <p className="mt-5 max-w-lg text-lg text-ash">Tell us what you want to make, and when you need it.</p>

@@ -18,14 +18,16 @@ function Logo({ still }: { still: boolean }) {
     const g = group.current;
     if (!g) return;
     born.current = still ? 1 : Math.min(1, born.current + dt / 1.8);
-    const scroll = Math.min(window.scrollY / window.innerHeight, 1);
+    const scroll = still ? 0 : Math.min(window.scrollY / (window.innerHeight * 0.8), 1);
     const t = still ? 0 : state.clock.elapsedTime;
     g.rotation.y = Math.sin(t * 0.4) * 0.35 + (still ? -0.3 : state.pointer.x * 0.4) + scroll * Math.PI;
     g.rotation.x = still ? 0 : -state.pointer.y * 0.25 + scroll * 0.4;
-    const spread = Math.pow(1 - born.current, 3) * 4;
+    const spread = Math.pow(1 - born.current, 3) * 4 + scroll * scroll * 7;
+    g.position.z = (wide ? 0 : -2) + scroll * 2;
     g.children.forEach((c, i) => {
       const v = VOXELS[i];
       c.position.set(v.x + Math.sin(i * 12.9) * spread, v.y + Math.cos(i * 7.3) * spread, Math.sin(i * 3.7) * spread);
+      c.rotation.set(spread * Math.sin(i), spread * Math.cos(i), 0);
     });
   });
   return (

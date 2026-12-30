@@ -32,7 +32,7 @@ export default function Hero() {
         )}
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent lg:bg-gradient-to-r" />
-      <div className="wrap relative w-full">
+      <div data-hero-copy className="wrap relative w-full">
         <p data-reveal className="mb-5 text-xs font-semibold uppercase tracking-[0.35em] text-signal">Pixel Craft · Creative & Technology Studio</p>
         <h1 data-chars aria-label={HEADING} className="max-w-3xl text-[clamp(2.4rem,6.4vw,5.6rem)] font-bold leading-[0.98]">
           {HEADING.split(" ").map((w, i) => (
